@@ -1973,3 +1973,48 @@ body.showcase-page .modal-close{
     transition:none;
   }
 }
+
+/* Project 技美: render the supplied artwork through a luminance mask.
+   The source image is unchanged; black is transparent and white is the ink. */
+.home-showcase-hero .hero-project-logo{
+  display:block;
+  position:relative;
+  z-index:2;
+  flex:0 0 auto;
+  width:160px;
+  height:160px;
+  margin:12px 0 0 auto;
+  color:#f5f8fc;
+  pointer-events:none;
+}
+
+:root[data-theme="light"] .home-showcase-hero .hero-project-logo{
+  color:var(--day-ink);
+}
+
+@media (max-width:1049px){
+  .home-showcase-hero{
+    flex-direction:column;
+    align-items:stretch;
+  }
+}
+
+@media (min-width:721px) and (max-width:1049px){
+  .home-showcase-hero .hero-project-logo{
+    width:180px;
+    height:180px;
+    margin-right:78px;
+  }
+}
+
+@media (min-width:1050px){
+  .home-showcase-hero .hero-project-logo{
+    position:absolute;
+    width:240px;
+    height:240px;
+    right:100px;
+    top:50%;
+    margin:0;
+    transform:translateY(-50%);
+  }
+}
