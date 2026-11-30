@@ -6,7 +6,7 @@
   <title>Nakamura Portfolio</title>
   <script src="theme-init.js?v=20261122"></script>
   <link rel="stylesheet" href="style.css?v=20261122-nomusic" />
-  <link rel="stylesheet" href="portfolio-modern.css?v=20261201-effects" />
+  <link rel="stylesheet" href="portfolio-modern.css?v=20261201-hierarchy" />
 </head>
 
 <body class="showcase-page">
@@ -112,26 +112,43 @@
           <div><p class="showcase-section-kicker">CORE SKILLS</p><h2 class="showcase-section-title">Skills for Real-World Impact</h2></div>
           <a class="showcase-section-link" href="skills.html">View skills →</a>
         </div>
-        <div class="home-core-grid">
-          <a class="home-core-card" href="skills.html" style="--core-accent:#49a6ff">
+        <div class="home-core-grid home-capabilities">
+          <a class="home-core-card capability-card" href="skills.html">
             <span class="core-icon"><img src="icons/amazonaws.svg" alt="" /></span>
-            <div><h3>Cloud</h3><p>AWS (EC2, RDS, SES, Lambda), CloudWatch, SNS, IAM, Cost Explorer</p></div>
+            <div class="capability-copy">
+              <span class="capability-label">Cloud</span>
+              <h3>クラウドの運用・障害解析</h3>
+              <p>AWSの構築・設定確認から、メール配送の障害調査、監視通知、負荷・コスト分析まで対応。</p>
+            </div>
+            <span class="capability-arrow" aria-hidden="true">→</span>
           </a>
-          <a class="home-core-card" href="skills.html" style="--core-accent:#8b7cff">
+          <a class="home-core-card capability-card" href="skills.html">
             <span class="core-icon"><img src="icons/linux.svg" alt="" /></span>
-            <div><h3>Infrastructure</h3><p>Linux, Nginx, PostgreSQL, systemd, Networking, DNS, Security</p></div>
+            <div class="capability-copy">
+              <span class="capability-label">Infrastructure</span>
+              <h3>サーバーの構築・接続検証</h3>
+              <p>Linux上にWeb・アプリ・DBを構成。起動・アクセス制御・通信経路を検証し、手順にまとめる。</p>
+            </div>
+            <span class="capability-arrow" aria-hidden="true">→</span>
           </a>
-          <a class="home-core-card" href="skills.html" style="--core-accent:#52d3b8">
+          <a class="home-core-card capability-card" href="skills.html">
             <span class="core-icon"><img src="icons/csharp.svg" alt="" /></span>
-            <div><h3>Development</h3><p>C#, ASP.NET Razor, JavaScript, SQL, Git, DevTools, API Testing</p></div>
+            <div class="capability-copy">
+              <span class="capability-label">Development</span>
+              <h3>Webアプリの改修・検証</h3>
+              <p>C#・Razor・JavaScript・SQLを横断し、原因調査から修正・再テスト、発行資材の比較まで行う。</p>
+            </div>
+            <span class="capability-arrow" aria-hidden="true">→</span>
           </a>
-          <a class="home-core-card" href="skills.html" style="--core-accent:#a679ff">
+          <a class="home-core-card capability-card" href="skills.html">
             <span class="core-icon"><img src="icons/openai.svg" alt="" /></span>
-            <div><h3>AI Tools</h3><p>ChatGPT, GitHub Copilot, Claude, Analysis, Documentation, Design Support</p></div>
+            <div class="capability-copy">
+              <span class="capability-label">AI Tools</span>
+              <h3>AIを用いた解析・資料化</h3>
+              <p>ChatGPT・Copilot・Claudeを調査や実装支援に活用。出力をログ・設定・コードと照合する。</p>
+            </div>
+            <span class="capability-arrow" aria-hidden="true">→</span>
           </a>
-        </div>
-        <div class="skill-tags home-skill-tags">
-          <span class="skill-tag">TROUBLESHOOTING</span><span class="skill-tag">AWS</span><span class="skill-tag">LINUX</span><span class="skill-tag">C#</span><span class="skill-tag">MONITORING</span><span class="skill-tag">OPERATIONS</span>
         </div>
       </section>
 
