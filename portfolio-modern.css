@@ -2298,3 +2298,86 @@ body.showcase-page .modal-close{
     transition:none;
   }
 }
+
+/* Ambient effects share the existing silver / navy palette. */
+:root{
+  --fx-tint:158,190,214;
+  --fx-logo-sheen:#fff;
+}
+
+:root[data-theme="light"]{
+  --fx-tint:48,104,141;
+  --fx-logo-sheen:#91b4c9;
+}
+
+.hero-logo-sheen{display:none;}
+
+@keyframes gibi-logo-sheen{
+  0%,14%{transform:translateX(0);}
+  42%,100%{transform:translateX(2508px);}
+}
+
+@media (prefers-reduced-motion:no-preference){
+  .hero-logo-sheen{display:inline;}
+  .hero-logo-sheen-band{
+    animation:gibi-logo-sheen 10.5s linear -1.2s infinite;
+  }
+}
+
+@media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){
+  .home-showcase-hero::before{
+    content:"";
+    position:absolute;
+    z-index:0;
+    inset:-14px;
+    background:var(--gibi-field) center center/cover no-repeat;
+    transform:translate(var(--fx-hero-shift-x,0px),var(--fx-hero-shift-y,0px));
+    transition:transform .45s ease-out;
+    pointer-events:none;
+  }
+
+  .home-showcase-hero::after{
+    content:"";
+    position:absolute;
+    z-index:1;
+    inset:0;
+    background:radial-gradient(340px circle at var(--fx-hero-x,65%) var(--fx-hero-y,45%),rgba(var(--fx-tint),.11),transparent 72%);
+    opacity:var(--fx-hero-active,0);
+    transition:opacity .45s ease-out;
+    pointer-events:none;
+  }
+
+  :root[data-theme] .showcase-page :is(.feature-card,.home-core-card){
+    isolation:isolate;
+    transition:transform .22s ease,border-color .2s ease,box-shadow .2s ease;
+  }
+
+  :root[data-theme] .showcase-page :is(.feature-card,.home-core-card)::before{
+    content:"";
+    position:absolute;
+    z-index:-1;
+    inset:0;
+    background:radial-gradient(240px circle at var(--fx-card-x,50%) var(--fx-card-y,50%),rgba(var(--fx-tint),.13),transparent 72%);
+    opacity:0;
+    transition:opacity .22s ease;
+    pointer-events:none;
+  }
+
+  :root[data-theme] .showcase-page :is(.feature-card,.home-core-card):hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 22px rgba(var(--fx-tint),.1);
+  }
+
+  :root[data-theme] .showcase-page :is(.feature-card,.home-core-card):hover::before{
+    opacity:1;
+  }
+
+  :root[data-theme] .showcase-page .feature-card::after{
+    transition:width .4s ease;
+    background:linear-gradient(90deg,var(--gibi-accent),rgba(var(--fx-tint),0));
+  }
+
+  :root[data-theme] .showcase-page .feature-card:hover::after{
+    width:100%;
+  }
+}

@@ -6,7 +6,7 @@
   <title>Nakamura Portfolio</title>
   <script src="theme-init.js?v=20261122"></script>
   <link rel="stylesheet" href="style.css?v=20261122-nomusic" />
-  <link rel="stylesheet" href="portfolio-modern.css?v=20261130-gibi-design" />
+  <link rel="stylesheet" href="portfolio-modern.css?v=20261201-effects" />
 </head>
 
 <body class="showcase-page">
@@ -60,8 +60,16 @@
               <mask id="projectGibiInk" maskUnits="userSpaceOnUse" x="0" y="0" width="1254" height="1254" style="mask-type:luminance">
                 <image href="assets/project-gibi-source.png" x="0" y="0" width="1254" height="1254" />
               </mask>
+              <linearGradient id="projectGibiSheen" x1="0" y1="0" x2="1" y2="0">
+                <stop offset=".32" stop-color="var(--fx-logo-sheen)" stop-opacity="0" />
+                <stop offset=".5" stop-color="var(--fx-logo-sheen)" stop-opacity=".85" />
+                <stop offset=".68" stop-color="var(--fx-logo-sheen)" stop-opacity="0" />
+              </linearGradient>
             </defs>
             <rect x="0" y="0" width="1254" height="1254" fill="currentColor" mask="url(#projectGibiInk)" />
+            <g class="hero-logo-sheen" mask="url(#projectGibiInk)" aria-hidden="true">
+              <rect class="hero-logo-sheen-band" x="-1254" y="0" width="1254" height="1254" fill="url(#projectGibiSheen)" />
+            </g>
           </svg>
           <div class="hero-motto" aria-hidden="true">
             <span>仕組みで、<br />より良い社会を支える</span>
@@ -186,7 +194,8 @@
     <script src="clicker.js"></script>
   </main>
 
-  <script src="particles.js?v=20261125-motion"></script>
+  <script src="particles.js?v=20261201-effects"></script>
+  <script src="portfolio-effects.js?v=20261201-effects"></script>
   <script src="settings.js?v=20261122-nomusic"></script>
   <script src="nav.js"></script>
   <script src="router.js?v=20261122"></script>
