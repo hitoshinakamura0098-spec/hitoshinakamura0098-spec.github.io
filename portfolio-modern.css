@@ -35,6 +35,7 @@ body.showcase-page #bgNet{
   padding:0 18px;
   display:flex;
   align-items:center;
+  justify-content:flex-end;
   gap:12px;
 }
 
