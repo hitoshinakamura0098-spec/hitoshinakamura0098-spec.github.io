@@ -36,9 +36,66 @@
   <main id="appMain">
     <style>
       /* Keep Skills overrides with appMain during client-side navigation. */
-      :root[data-theme] .showcase-page .skills-catalog .catalog-items .core-detail{
+      .skills-catalog .catalog-details{margin-top:8px;}
+      :root[data-theme] .showcase-page .skills-catalog .catalog-details > summary{
+        display:inline-flex;
+        align-items:center;
         justify-content:flex-start;
-        padding-right:0;
+        gap:8px;
+        min-height:44px;
+        max-width:100%;
+        padding:0;
+        border:0;
+        border-radius:4px;
+        color:var(--gibi-accent);
+        font-size:.875rem;
+        font-weight:600;
+        line-height:1.5;
+      }
+      .skills-catalog .catalog-chevron{
+        width:12px;
+        height:12px;
+        flex:0 0 auto;
+      }
+      .skills-catalog .catalog-details[open] > summary .catalog-chevron{
+        transform:rotate(180deg);
+      }
+      .skills-catalog .catalog-items{
+        display:flex;
+        flex-wrap:wrap;
+        align-items:flex-start;
+        gap:8px;
+        margin-top:4px;
+      }
+      :root[data-theme] .showcase-page .skills-catalog .catalog-items .core-detail{
+        display:inline-flex;
+        flex:0 1 auto;
+        flex-wrap:nowrap;
+        justify-content:flex-start;
+        width:auto;
+        max-width:100%;
+        min-height:44px;
+        padding:8px 12px;
+        border:1px solid var(--gibi-line);
+        border-radius:4px;
+        background:var(--gibi-hover);
+        color:var(--gibi-text);
+        font-size:.875rem;
+        font-weight:500;
+        line-height:1.5;
+        overflow-wrap:anywhere;
+      }
+      :root[data-theme] .showcase-page .skills-catalog .catalog-items .core-detail:hover{
+        border-color:var(--gibi-accent);
+        background:var(--gibi-tint);
+        color:var(--gibi-ink);
+      }
+      :root[data-theme] .showcase-page .skills-catalog .catalog-details > summary:hover{
+        color:var(--gibi-ink);
+      }
+      :root[data-theme] .showcase-page .skills-catalog :is(summary,.core-detail):focus-visible{
+        outline:2px solid var(--gibi-accent);
+        outline-offset:3px;
       }
       :root[data-theme] .showcase-page .skills-catalog .catalog-items .core-detail::after{
         content:none;
@@ -64,7 +121,7 @@
               <p class="catalog-summary">AWSの構築・設定確認から、メール配送の障害調査、監視通知、負荷・コスト分析まで対応。</p>
                 <p class="catalog-stack">AWS / CloudWatch / SES / RDS</p>
               <details class="catalog-details">
-                <summary><span>技術・経験の詳細</span><span class="catalog-toggle" aria-hidden="true">＋</span></summary>
+                <summary><span>技術・経験の詳細</span><svg class="catalog-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="m3 4.5 3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
                 <div class="catalog-items">
                   <button class="core-detail" data-title="AWS Core" data-cat="Cloud" data-detail="EC2、IAM、Route53、CloudTrailをAWS環境の構築・設定確認・運用で使用。">EC2 · IAM · Route53</button>
                   <button class="core-detail" data-title="Mail Pipeline" data-cat="Cloud" data-detail="SES、Lambda、SQSをメール配送のイベント解析やログ追跡に使用。送信処理、バウンス処理、運用通知の役割を分け、イベントとSMTP応答を照合しながら調査した。DNS認証の設定も含めて構成上の役割と観測点を整理し、障害の切り分けや運用設計の検討に活用。">SES · Lambda · SQS</button>
@@ -83,7 +140,7 @@
               <p class="catalog-summary">Linux上にWeb・アプリ・DBを構成。起動・アクセス制御・通信経路を検証し、手順にまとめる。</p>
                 <p class="catalog-stack">Linux / Nginx / PostgreSQL / systemd</p>
               <details class="catalog-details">
-                <summary><span>技術・経験の詳細</span><span class="catalog-toggle" aria-hidden="true">＋</span></summary>
+                <summary><span>技術・経験の詳細</span><svg class="catalog-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="m3 4.5 3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
                 <div class="catalog-items">
                   <button class="core-detail" data-title="Platform" data-cat="Infrastructure" data-detail="Linux導入、Windows Server環境、オンプレ構成調査、仮想化、手順書作成を経験。Linux上の検証環境ではsystemdによるサービス管理とSELinuxの制御を含めて起動・接続を確認。設定とログを照合し、問題の切り分けや作業手順の整理に使用。">Linux · Windows Server</button>
                   <button class="core-detail" data-title="Web / Application / Database" data-cat="Infrastructure" data-detail="Nginx、.NET、PostgreSQLを組み合わせたLinux検証環境の設計・構築に対応。Web、アプリ、DBの役割と接続関係を整理し、サービスの起動、通信経路、アクセス制御、DB接続を確認した。設定とログを見比べながら調査し、構成・運用手順・課題を資料化。">Nginx · PostgreSQL · systemd</button>
@@ -102,7 +159,7 @@
               <p class="catalog-summary">通信・ログ・ソース差分を照合し、既存システムの動作を読み解く。リバースエンジニアリングを、原因調査・Web改修・再検証につなげる。</p>
                 <p class="catalog-stack">C# / ASP.NET Razor / JavaScript / SQL</p>
               <details class="catalog-details">
-                <summary><span>技術・経験の詳細</span><span class="catalog-toggle" aria-hidden="true">＋</span></summary>
+                <summary><span>技術・経験の詳細</span><svg class="catalog-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="m3 4.5 3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
                 <div class="catalog-items">
                   <button class="core-detail" type="button" data-title="ブラックボックス解析・リバースエンジニアリング" data-cat="Behavior / Protocol / Source Analysis" data-detail="仕様や動作が不明な部分を、HTTP / WebSocketの要求・応答、ログ、設定、参照可能なソースコードとその差分から調査。挙動から処理の流れを推定し、実機確認や再現試験で仮説を検証する。得られた知見を、原因範囲の切り分け、Webアプリの修正・再テスト、確認手順の資料化に活かす。">ブラックボックス解析</button>
                   <button class="core-detail" data-title="Application" data-cat="Development" data-detail="C#、ASP.NET Razor、JavaScriptを既存Webアプリの保守改修と不具合解析に使用。">C# · Razor · JavaScript</button>
@@ -122,7 +179,7 @@
               <p class="catalog-summary">ChatGPT・Copilot・Claudeを調査や実装支援に活用。出力をログ・設定・コードと照合する。</p>
                 <p class="catalog-stack">ChatGPT / GitHub Copilot / Claude</p>
               <details class="catalog-details">
-                <summary><span>技術・経験の詳細</span><span class="catalog-toggle" aria-hidden="true">＋</span></summary>
+                <summary><span>技術・経験の詳細</span><svg class="catalog-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="m3 4.5 3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
                 <div class="catalog-items">
                   <button class="core-detail" data-title="ChatGPT" data-cat="AI" data-detail="障害解析、設計補助、資料作成、コードレビューで使用。実環境のログ・設定・レスポンスとの突合を前提に活用。">ChatGPT</button>
                   <button class="core-detail" data-title="GitHub Copilot" data-cat="AI" data-detail="コード確認、既存処理の読み解き、修正案検討、実装支援に活用。">GitHub Copilot</button>
