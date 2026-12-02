@@ -38,6 +38,16 @@
     </div>
   </nav>
   <main id="appMain">
+    <style>
+      /* Keep Skills overrides with appMain during client-side navigation. */
+      :root[data-theme] .showcase-page .skills-catalog .catalog-items .core-detail{
+        justify-content:flex-start;
+        padding-right:0;
+      }
+      :root[data-theme] .showcase-page .skills-catalog .catalog-items .core-detail::after{
+        content:none;
+      }
+    </style>
     <div class="showcase-wrap">
       <section class="showcase-page-hero">
       <div class="showcase-page-hero-inner">
@@ -60,10 +70,10 @@
               <details class="catalog-details">
                 <summary><span>技術・経験の詳細</span><span class="catalog-toggle" aria-hidden="true">＋</span></summary>
                 <div class="catalog-items">
-                  <button class="core-detail" data-title="AWS Core" data-cat="Cloud" data-detail="EC2、IAM、Route53、CloudTrailをAWS環境の構築・設定確認・運用で使用。">EC2 · IAM · Route53 <span>Foundation</span></button>
-                  <button class="core-detail" data-title="Mail Pipeline" data-cat="Cloud" data-detail="SES、Lambda、SQSをメール配送のイベント解析やログ追跡に使用。送信処理、バウンス処理、運用通知の役割を分け、イベントとSMTP応答を照合しながら調査した。DNS認証の設定も含めて構成上の役割と観測点を整理し、障害の切り分けや運用設計の検討に活用。">SES · Lambda · SQS <span>Mail</span></button>
-                  <button class="core-detail" data-title="Monitoring &amp; Notifications" data-cat="Cloud" data-detail="CloudWatchとSNSを用いた監視・通知設定に対応。メトリクス、アラーム条件、通知経路を整理し、運用上の確認点を記録した。メール配送の調査では、監視対象のイベントと通知内容を照合。設定の役割を確認しながら、環境の状態を把握する運用に活用。">CloudWatch · SNS <span>Monitor</span></button>
-                  <button class="core-detail" data-title="Database &amp; Cost Analysis" data-cat="Cloud" data-detail="RDSのメトリクスとCost Explorerの利用明細を突き合わせ、負荷やCPUクレジット、コスト変動を調査。利用状況と料金に関わる項目を分けて確認し、請求差異の整理に使用。監視による状態確認と費用分析を組み合わせ、追加調査が必要な点を明確にした。">RDS · Cost Explorer <span>Cost</span></button>
+                  <button class="core-detail" data-title="AWS Core" data-cat="Cloud" data-detail="EC2、IAM、Route53、CloudTrailをAWS環境の構築・設定確認・運用で使用。">EC2 · IAM · Route53</button>
+                  <button class="core-detail" data-title="Mail Pipeline" data-cat="Cloud" data-detail="SES、Lambda、SQSをメール配送のイベント解析やログ追跡に使用。送信処理、バウンス処理、運用通知の役割を分け、イベントとSMTP応答を照合しながら調査した。DNS認証の設定も含めて構成上の役割と観測点を整理し、障害の切り分けや運用設計の検討に活用。">SES · Lambda · SQS</button>
+                  <button class="core-detail" data-title="Monitoring &amp; Notifications" data-cat="Cloud" data-detail="CloudWatchとSNSを用いた監視・通知設定に対応。メトリクス、アラーム条件、通知経路を整理し、運用上の確認点を記録した。メール配送の調査では、監視対象のイベントと通知内容を照合。設定の役割を確認しながら、環境の状態を把握する運用に活用。">CloudWatch · SNS</button>
+                  <button class="core-detail" data-title="Database &amp; Cost Analysis" data-cat="Cloud" data-detail="RDSのメトリクスとCost Explorerの利用明細を突き合わせ、負荷やCPUクレジット、コスト変動を調査。利用状況と料金に関わる項目を分けて確認し、請求差異の整理に使用。監視による状態確認と費用分析を組み合わせ、追加調査が必要な点を明確にした。">RDS · Cost Explorer</button>
                 </div>
               </details>
             </div>
@@ -79,10 +89,10 @@
               <details class="catalog-details">
                 <summary><span>技術・経験の詳細</span><span class="catalog-toggle" aria-hidden="true">＋</span></summary>
                 <div class="catalog-items">
-                  <button class="core-detail" data-title="Platform" data-cat="Infrastructure" data-detail="Linux導入、Windows Server環境、オンプレ構成調査、仮想化、手順書作成を経験。Linux上の検証環境ではsystemdによるサービス管理とSELinuxの制御を含めて起動・接続を確認。設定とログを照合し、問題の切り分けや作業手順の整理に使用。">Linux · Windows Server <span>Platform</span></button>
-                  <button class="core-detail" data-title="Web / Application / Database" data-cat="Infrastructure" data-detail="Nginx、.NET、PostgreSQLを組み合わせたLinux検証環境の設計・構築に対応。Web、アプリ、DBの役割と接続関係を整理し、サービスの起動、通信経路、アクセス制御、DB接続を確認した。設定とログを見比べながら調査し、構成・運用手順・課題を資料化。">Nginx · PostgreSQL · systemd <span>Stack</span></button>
-                  <button class="core-detail" data-title="Network Investigation" data-cat="Infrastructure" data-detail="DNS、TCP/IP、Wiresharkを構成確認や通信調査で使用。HTTP / WebSocketの要求・応答と各層のログを照合し、端末、ネットワーク、サーバーのどこまで通信が届くかを確認した。接続条件と観測結果を整理し、問題の範囲を切り分ける調査に活用。">DNS · TCP/IP · Wireshark <span>Network</span></button>
-                  <button class="core-detail" data-title="Mail Security" data-cat="Infrastructure" data-detail="SPF、DKIM、DMARC、SMTP応答をメール配送の認証・障害解析に使用。">SPF · DKIM · DMARC · SMTP <span>Mail</span></button>
+                  <button class="core-detail" data-title="Platform" data-cat="Infrastructure" data-detail="Linux導入、Windows Server環境、オンプレ構成調査、仮想化、手順書作成を経験。Linux上の検証環境ではsystemdによるサービス管理とSELinuxの制御を含めて起動・接続を確認。設定とログを照合し、問題の切り分けや作業手順の整理に使用。">Linux · Windows Server</button>
+                  <button class="core-detail" data-title="Web / Application / Database" data-cat="Infrastructure" data-detail="Nginx、.NET、PostgreSQLを組み合わせたLinux検証環境の設計・構築に対応。Web、アプリ、DBの役割と接続関係を整理し、サービスの起動、通信経路、アクセス制御、DB接続を確認した。設定とログを見比べながら調査し、構成・運用手順・課題を資料化。">Nginx · PostgreSQL · systemd</button>
+                  <button class="core-detail" data-title="Network Investigation" data-cat="Infrastructure" data-detail="DNS、TCP/IP、Wiresharkを構成確認や通信調査で使用。HTTP / WebSocketの要求・応答と各層のログを照合し、端末、ネットワーク、サーバーのどこまで通信が届くかを確認した。接続条件と観測結果を整理し、問題の範囲を切り分ける調査に活用。">DNS · TCP/IP · Wireshark</button>
+                  <button class="core-detail" data-title="Mail Security" data-cat="Infrastructure" data-detail="SPF、DKIM、DMARC、SMTP応答をメール配送の認証・障害解析に使用。">SPF · DKIM · DMARC · SMTP</button>
                 </div>
               </details>
             </div>
@@ -98,11 +108,11 @@
               <details class="catalog-details">
                 <summary><span>技術・経験の詳細</span><span class="catalog-toggle" aria-hidden="true">＋</span></summary>
                 <div class="catalog-items">
-                  <button class="core-detail" type="button" data-title="ブラックボックス解析・リバースエンジニアリング" data-cat="Behavior / Protocol / Source Analysis" data-detail="仕様や動作が不明な部分を、HTTP / WebSocketの要求・応答、ログ、設定、参照可能なソースコードとその差分から調査。挙動から処理の流れを推定し、実機確認や再現試験で仮説を検証する。得られた知見を、原因範囲の切り分け、Webアプリの修正・再テスト、確認手順の資料化に活かす。">ブラックボックス解析 <span>Reverse Engineering</span></button>
-                  <button class="core-detail" data-title="Application" data-cat="Development" data-detail="C#、ASP.NET Razor、JavaScriptを既存Webアプリの保守改修と不具合解析に使用。">C# · Razor · JavaScript <span>App</span></button>
-                  <button class="core-detail" data-title="Debug / Data" data-cat="Development" data-detail="SQLとBrowser DevToolsで表示条件、HTTP Response、DOM、アプリ変数の責任範囲を切り分け。">SQL · DevTools <span>Debug</span></button>
-                  <button class="core-detail" data-title="API / Protocol Investigation" data-cat="Development" data-detail="API Testerを用いたAPIの操作確認と、操作手順書の改訂・提出に対応。HTTP / WebSocketの要求・応答、サーバーログ、画面の状態を照合し、接続や処理のどの段階で差が生じるかを調査した。確認手順と観測結果を整理し、再確認や引き継ぎに使える資料へ反映。">HTTP · WebSocket · API Tester <span>API</span></button>
-                  <button class="core-detail" data-title="Release Tooling" data-cat="Development" data-detail="Visual Studio、WinMerge、Git / GitHubをビルド、発行、資材比較、個人開発に使用。">Visual Studio · WinMerge · Git <span>Release</span></button>
+                  <button class="core-detail" type="button" data-title="ブラックボックス解析・リバースエンジニアリング" data-cat="Behavior / Protocol / Source Analysis" data-detail="仕様や動作が不明な部分を、HTTP / WebSocketの要求・応答、ログ、設定、参照可能なソースコードとその差分から調査。挙動から処理の流れを推定し、実機確認や再現試験で仮説を検証する。得られた知見を、原因範囲の切り分け、Webアプリの修正・再テスト、確認手順の資料化に活かす。">ブラックボックス解析</button>
+                  <button class="core-detail" data-title="Application" data-cat="Development" data-detail="C#、ASP.NET Razor、JavaScriptを既存Webアプリの保守改修と不具合解析に使用。">C# · Razor · JavaScript</button>
+                  <button class="core-detail" data-title="Debug / Data" data-cat="Development" data-detail="SQLとBrowser DevToolsで表示条件、HTTP Response、DOM、アプリ変数の責任範囲を切り分け。">SQL · DevTools</button>
+                  <button class="core-detail" data-title="API / Protocol Investigation" data-cat="Development" data-detail="API Testerを用いたAPIの操作確認と、操作手順書の改訂・提出に対応。HTTP / WebSocketの要求・応答、サーバーログ、画面の状態を照合し、接続や処理のどの段階で差が生じるかを調査した。確認手順と観測結果を整理し、再確認や引き継ぎに使える資料へ反映。">HTTP · WebSocket · API Tester</button>
+                  <button class="core-detail" data-title="Release Tooling" data-cat="Development" data-detail="Visual Studio、WinMerge、Git / GitHubをビルド、発行、資材比較、個人開発に使用。">Visual Studio · WinMerge · Git</button>
                 </div>
               </details>
             </div>
@@ -118,9 +128,9 @@
               <details class="catalog-details">
                 <summary><span>技術・経験の詳細</span><span class="catalog-toggle" aria-hidden="true">＋</span></summary>
                 <div class="catalog-items">
-                  <button class="core-detail" data-title="ChatGPT" data-cat="AI" data-detail="障害解析、設計補助、資料作成、コードレビューで使用。実環境のログ・設定・レスポンスとの突合を前提に活用。">ChatGPT <span>Analysis</span></button>
-                  <button class="core-detail" data-title="GitHub Copilot" data-cat="AI" data-detail="コード確認、既存処理の読み解き、修正案検討、実装支援に活用。">GitHub Copilot <span>Coding</span></button>
-                  <button class="core-detail" data-title="AI Workflow" data-cat="AI" data-detail="Claudeを含む複数AIの比較や、ログ分析・ドキュメント・コード確認・安全な自動化への組み込みを研究・実践。">Claude · AI Workflow <span>Automation</span></button>
+                  <button class="core-detail" data-title="ChatGPT" data-cat="AI" data-detail="障害解析、設計補助、資料作成、コードレビューで使用。実環境のログ・設定・レスポンスとの突合を前提に活用。">ChatGPT</button>
+                  <button class="core-detail" data-title="GitHub Copilot" data-cat="AI" data-detail="コード確認、既存処理の読み解き、修正案検討、実装支援に活用。">GitHub Copilot</button>
+                  <button class="core-detail" data-title="AI Workflow" data-cat="AI" data-detail="Claudeを含む複数AIの比較や、ログ分析・ドキュメント・コード確認・安全な自動化への組み込みを研究・実践。">Claude · AI Workflow</button>
                 </div>
               </details>
             </div>
