@@ -41,6 +41,19 @@
   </nav>
 
   <main id="appMain">
+    <style>
+/* Research-only layout; inside appMain so client-side navigation preserves it. */
+.research-illustrated{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+:root[data-theme] .showcase-page .research-illustrated .research-card{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-height:0;padding:20px;align-items:center;isolation:isolate;}
+.research-illustrated .research-card::after{display:none}
+.research-illustrated .research-copy{min-width:0;overflow-wrap:anywhere;padding-right:4px;}
+.research-illustrated .research-copy h3{max-width:none;font-size:17px;line-height:1.45;margin:0 0 9px}
+.research-illustrated .research-copy p:not(.showcase-card-label){font-size:12px;line-height:1.75;margin:0 0 15px}
+.research-illustrated .research-no{position:static;display:block;margin-bottom:10px;color:var(--gibi-muted);font-size:10px}
+.research-illustrated .research-art{display:block;box-sizing:border-box;width:100%;max-width:320px;height:auto;aspect-ratio:4/3;object-fit:contain;justify-self:center;border:1px solid var(--gibi-line);border-radius:3px;background:#e8edf3}
+@media(min-width:721px){.research-illustrated{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+@media(min-width:950px){:root[data-theme] .showcase-page .research-illustrated .research-card{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;min-height:220px;padding:22px}.research-illustrated .research-art{max-width:260px;justify-self:end}}
+    </style>
     <div class="showcase-wrap">
       <section class="showcase-page-hero">
       <div class="showcase-page-hero-inner">
@@ -50,12 +63,12 @@
       </div>
     </section>
       <section class="showcase-section showcase-last-section">
-        <div class="research-grid">
-          <article class="research-card"><span class="research-no">01</span><p class="showcase-card-label">BIOLOGICAL INTELLIGENCE</p><h3>Synthetic Biological Intelligence</h3><p>脳オルガノイドと人工知能を組み合わせた知能設計に関する研究。</p><span class="status-chip">PREPARING</span></article>
-          <article class="research-card"><span class="research-no">02</span><p class="showcase-card-label">MIND ARCHITECTURE</p><h3>マインドアップロードの中間アーキテクチャ</h3><p>意識・記憶のデジタル移行における中間的な設計構造の検討。</p><span class="status-chip">PREPARING</span></article>
-          <article class="research-card"><span class="research-no">03</span><p class="showcase-card-label">AI GOVERNANCE</p><h3>AIガバナンス</h3><p>AIの安全性・統治構造・運用ルールに関する設計研究。</p><span class="status-chip">PREPARING</span></article>
-          <article class="research-card"><span class="research-no">04</span><p class="showcase-card-label">DISTRIBUTED SYSTEMS</p><h3>分散型社会設計</h3><p>中央集権に依らない社会システム・組織構造の検討。</p><span class="status-chip">PREPARING</span></article>
-          <article class="research-card"><span class="research-no">05</span><p class="showcase-card-label">EXPERIMENTAL ALGORITHM</p><h3>招き猫アルゴリズム</h3><p>独自アルゴリズムの研究とインタラクティブな実験。</p><span class="status-chip">PREPARING</span></article>
+        <div class="research-grid research-illustrated">
+          <article class="research-card"><div class="research-copy"><span class="research-no">01</span><p class="showcase-card-label">BIOLOGICAL INTELLIGENCE</p><h3>Synthetic Biological Intelligence</h3><p>脳オルガノイドと人工知能を組み合わせた知能設計に関する研究。</p><span class="status-chip">PREPARING</span></div><img class="research-art" src="assets/research/biological-intelligence.webp" width="960" height="720" alt="" loading="lazy" decoding="async" /></article>
+          <article class="research-card"><div class="research-copy"><span class="research-no">02</span><p class="showcase-card-label">MIND ARCHITECTURE</p><h3>マインドアップロードの中間アーキテクチャ</h3><p>意識・記憶のデジタル移行における中間的な設計構造の検討。</p><span class="status-chip">PREPARING</span></div><img class="research-art" src="assets/research/mind-architecture.webp" width="960" height="720" alt="" loading="lazy" decoding="async" /></article>
+          <article class="research-card"><div class="research-copy"><span class="research-no">03</span><p class="showcase-card-label">AI GOVERNANCE</p><h3>AIガバナンス</h3><p>AIの安全性・統治構造・運用ルールに関する設計研究。</p><span class="status-chip">PREPARING</span></div><img class="research-art" src="assets/research/ai-governance.webp" width="960" height="720" alt="" loading="lazy" decoding="async" /></article>
+          <article class="research-card"><div class="research-copy"><span class="research-no">04</span><p class="showcase-card-label">DISTRIBUTED SYSTEMS</p><h3>分散型社会設計</h3><p>中央集権に依らない社会システム・組織構造の検討。</p><span class="status-chip">PREPARING</span></div><img class="research-art" src="assets/research/distributed-society.webp" width="960" height="720" alt="" loading="lazy" decoding="async" /></article>
+          <article class="research-card"><div class="research-copy"><span class="research-no">05</span><p class="showcase-card-label">EXPERIMENTAL ALGORITHM</p><h3>招き猫アルゴリズム</h3><p>独自アルゴリズムの研究とインタラクティブな実験。</p><span class="status-chip">PREPARING</span></div><img class="research-art" src="assets/research/maneki-algorithm.webp" width="960" height="720" alt="" loading="lazy" decoding="async" /></article>
         </div>
       </section>
     </div>
