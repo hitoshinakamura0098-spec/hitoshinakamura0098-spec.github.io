@@ -2624,3 +2624,36 @@ body.showcase-page .modal-close{
   .catalog-heading h3{font-size:22px;}
   .catalog-summary{font-size:14.5px;}
 }
+
+/* Japanese subtitles for the main English headings. */
+.showcase-page .bilingual-heading{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:.4rem .85rem;
+}
+
+.bilingual-heading > .heading-en{
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+
+.bilingual-heading > .heading-ja{
+  max-width:100%;
+  padding-left:.85rem;
+  border-left:1px solid var(--gibi-line);
+  color:var(--gibi-text);
+  font-size:1rem;
+  font-weight:500;
+  line-height:1.5;
+  letter-spacing:.04em;
+}
+
+@media (max-width:720px){
+  .bilingual-heading > .heading-ja{
+    flex-basis:100%;
+    padding-left:0;
+    border-left:0;
+    font-size:.875rem;
+  }
+}
