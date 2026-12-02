@@ -37,6 +37,14 @@
   </nav>
 
   <main id="appMain">
+    <style>
+      /* Keep the featured layout with appMain during client-side navigation. */
+      @media (min-width:1050px){
+        .showcase-page .feature-grid.featured-achievements{
+          grid-template-columns:repeat(3,minmax(0,1fr));
+        }
+      }
+    </style>
     <div class="showcase-wrap">
       <section class="showcase-hero home-showcase-hero">
         <div class="showcase-hero-content">
@@ -78,25 +86,35 @@
           <div><p class="showcase-section-kicker">CASE STUDIES</p><h2 class="showcase-section-title bilingual-heading"><span class="heading-en" lang="en">Featured Achievements</span> <span class="heading-ja" lang="ja">主な実績</span></h2></div>
           <a class="showcase-section-link" href="achievements.html">View all →</a>
         </div>
-        <div class="feature-grid">
+        <div class="feature-grid featured-achievements">
           <button class="feature-card" type="button" data-title="メール配送障害の解決" data-cat="AWS SES / CloudWatch / Lambda / DNS / SMTP" data-detail="AWSの設定からアプリ、DNS認証、配送ログまで独力で調査し、メール遅延の原因をMicrosoft側のIP評価に特定。SESイベント、Lambdaログ、CloudWatch、MessageId、SMTP応答、SPF / DKIM / DMARCを横断して検証した。調査結果を根拠に、Microsoftへ制限緩和・解除を、AWSへ配送経路の調査を依頼。Outlook / Hotmail個人宛てメールの制限解除を実現した。">
             <span class="feature-icon"><img src="icons/amazonses.svg" alt="" /></span>
             <span class="feature-card-body"><span class="feature-index">01</span><h3>メール配送障害の解決</h3><p class="feature-stack">AWS SES / CloudWatch / Lambda / DNS</p><p class="feature-summary">独力で原因を受信側のIP評価に特定。Microsoft・AWSと連携し、Outlook / Hotmail宛ての制限解除を実現。</p></span>
             <span class="feature-arrow">→</span>
           </button>
+          <button class="feature-card" type="button" data-title="AWS冗長化・構成変更の設計" data-cat="AWS / Architecture Design / High Availability" data-detail="既存AWS環境の冗長化に向けた構成変更を設計。Web・アプリ・DB各層の役割と接続条件、障害時の影響範囲、切り替え時に確認すべき条件を整理した。既存アプリの制約や変更の影響を踏まえて構成案を比較し、構築・動作検証に向けた方針を具体化。監視・運用の論点まで含め、構成変更を進めるための判断材料をまとめた。">
+            <span class="feature-icon"><img src="icons/amazonaws.svg" alt="" /></span>
+            <span class="feature-card-body"><span class="feature-index">02</span><h3>AWS冗長化・構成変更の設計</h3><p class="feature-stack">AWS / Architecture / High Availability</p><p class="feature-summary">AWS環境の冗長化に向けた構成変更を設計。既存アプリの制約と変更影響を整理し、構成案と検証方針を具体化。</p></span>
+            <span class="feature-arrow">→</span>
+          </button>
           <button class="feature-card" type="button" data-title="AWS監視設計・コスト分析" data-cat="CloudWatch / SNS / Amazon RDS / Cost Explorer" data-detail="CloudWatch・SNSで、Timeout / Bounceの検知から担当者への通知までを設計・実装。クロスアカウントの制約を踏まえ、通知経路・責任分界・運用フローを組み立てた。併せてRDSのCPUクレジットやポーリング負荷をCost Explorerの利用明細と照合。RI / Savings Plansの適用範囲も含め、コスト増加と請求差異の要因を切り分けた。">
             <span class="feature-icon"><img src="icons/amazoncloudwatch.svg" alt="" /></span>
-            <span class="feature-card-body"><span class="feature-index">02</span><h3>AWS監視設計・コスト分析</h3><p class="feature-stack">CloudWatch / SNS / RDS / Cost Explorer</p><p class="feature-summary">異常検知から通知までを設計・実装。RDSの負荷と請求明細を照合し、コスト増加・請求差異の要因を分析。</p></span>
+            <span class="feature-card-body"><span class="feature-index">03</span><h3>AWS監視設計・コスト分析</h3><p class="feature-stack">CloudWatch / SNS / RDS / Cost Explorer</p><p class="feature-summary">異常検知から通知までを設計・実装。RDSの負荷と請求明細を照合し、コスト増加・請求差異の要因を分析。</p></span>
             <span class="feature-arrow">→</span>
           </button>
           <button class="feature-card" type="button" data-title="Web不具合の修正・検証" data-cat="C# / ASP.NET Razor / JavaScript / SQL / DevTools" data-detail="ASP.NET Core / Razorの表示不具合に対し、原因調査から修正・デプロイ・再テストまで一連で担当。記号化け、UIボタンの無効化、JavaScriptエラーなどを、C# → Razor → HTTP応答 → JavaScript → DOMの各層で追跡した。ソース・発行資材の差分と実際の挙動を照合し、文字コード問題とHTMLの二重エンコードを切り分け、修正後のテストまで完了。Visual StudioでのRelease発行、配置対象の検証、ロールバックも実施した。">
             <span class="feature-icon"><img src="icons/csharp.svg" alt="" /></span>
-            <span class="feature-card-body"><span class="feature-index">03</span><h3>Web不具合の修正・検証</h3><p class="feature-stack">C# / ASP.NET Razor / JavaScript / SQL</p><p class="feature-summary">C#・Razor・JavaScriptを横断して原因を究明。表示不具合の修正・デプロイ・再テストまで一連で完了。</p></span>
+            <span class="feature-card-body"><span class="feature-index">04</span><h3>Web不具合の修正・検証</h3><p class="feature-stack">C# / ASP.NET Razor / JavaScript / SQL</p><p class="feature-summary">C#・Razor・JavaScriptを横断して原因を究明。表示不具合の修正・デプロイ・再テストまで一連で完了。</p></span>
             <span class="feature-arrow">→</span>
           </button>
           <button class="feature-card" type="button" data-title="オンプレサーバの構築・手順化" data-cat="Linux / Nginx / .NET / PostgreSQL / systemd / SELinux" data-detail="Linux上にNginx・.NET・PostgreSQLを組み合わせ、Web・アプリ・DBを統合したオンプレサーバの検証環境を設計・構築。systemdによるサービス管理、SELinuxのアクセス制御を含め、起動・接続を検証した。通信経路・サービス設定・ログを横断して問題を切り分け、設計・構築から手順化まで一貫して担当。構築・検証・運用の手順を文書化し、再構築や引き継ぎに使える形へ整備を進めている。">
             <span class="feature-icon"><img src="icons/linux.svg" alt="" /></span>
-            <span class="feature-card-body"><span class="feature-index">04</span><h3>オンプレサーバの構築・手順化</h3><p class="feature-stack">Linux / Nginx / .NET / PostgreSQL</p><p class="feature-summary">Linux上にWeb・アプリ・DBを統合。サーバ構築・接続検証から、構築・運用手順の文書化まで一貫して担当。</p></span>
+            <span class="feature-card-body"><span class="feature-index">05</span><h3>オンプレサーバの構築・手順化</h3><p class="feature-stack">Linux / Nginx / .NET / PostgreSQL</p><p class="feature-summary">Linux上にWeb・アプリ・DBを統合。サーバ構築・接続検証から、構築・運用手順の文書化まで一貫して担当。</p></span>
+            <span class="feature-arrow">→</span>
+          </button>
+          <button class="feature-card" type="button" data-title="生産工程の改善・黒字転換" data-cat="Manufacturing / Process Improvement / Profitability" data-detail="生産工程の見直しから工程変更の実施まで取り組み、赤字から黒字への転換を実現。実際の生産工程に変更を加えることで、収益の回復につなげた。">
+            <span class="feature-icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 21V10l6 3v-3l6 3V3h4v18H3Z"/><path d="M6 17h1m3 0h1m4 0h1"/></svg></span>
+            <span class="feature-card-body"><span class="feature-index">06</span><h3>生産工程の改善・黒字転換</h3><p class="feature-stack">Manufacturing / Process Improvement</p><p class="feature-summary">生産工程の見直しと工程変更により、赤字から黒字への転換を実現。製造現場の改善を、収益の回復につなげた。</p></span>
             <span class="feature-arrow">→</span>
           </button>
         </div>
