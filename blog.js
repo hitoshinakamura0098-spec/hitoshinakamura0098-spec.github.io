@@ -3,7 +3,8 @@
   const filters = document.getElementById('blogFilters');
   if (!list || typeof BLOG_POSTS === 'undefined') return;
 
-  const posts = [...BLOG_POSTS].sort((a, b) => (a.date < b.date ? 1 : -1));
+  // Keep the original article order when publication dates are equal.
+  const posts = [...BLOG_POSTS].sort((a, b) => a.date === b.date ? 0 : (a.date < b.date ? 1 : -1));
 
   if (posts.length === 0){
     list.innerHTML = '<p class="note">まだ投稿はありません。</p>';
