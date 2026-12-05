@@ -52,7 +52,7 @@
       <section class="showcase-section" id="featured">
         <div class="showcase-section-head"><div><p class="showcase-section-kicker">CASE STUDIES</p><h2 class="showcase-section-title bilingual-heading"><span class="heading-en" lang="en">Featured Achievements</span> <span class="heading-ja" lang="ja">主な実績</span></h2></div></div>
         <div class="feature-grid featured-achievements">
-          <button class="feature-card" type="button" data-title="メール配送障害の解決" data-cat="AWS SES / CloudWatch / Lambda / DNS / SMTP" data-detail="AWSの設定からアプリ、DNS認証、配送ログまで独力で調査し、メール遅延の原因をMicrosoft側のIP評価に特定。SESイベント、Lambdaログ、CloudWatch、MessageId、SMTP応答、SPF / DKIM / DMARCを横断して検証した。調査結果を根拠に、Microsoftへ制限緩和・解除を、AWSへ配送経路の調査を依頼。Outlook / Hotmail個人宛てメールの制限解除を実現した。">
+          <button class="feature-card" type="button" data-title="メール配送障害の解決" data-cat="AWS SES / CloudWatch / Lambda / DNS / SMTP" data-detail="AWSの設定からアプリの送信処理、DNS認証、配送ログまでを独力で調査した。SESの配送イベント、Lambdaのログ、CloudWatchの記録を確認し、MessageIdを手がかりにSMTP応答と照合した。SPF・DKIM・DMARCの認証設定も検証し、メール遅延の原因が、送信元IPの評価に基づくMicrosoft側の配送制限であることを特定した。&#10;&#10;日本語で調べた範囲では、同様の解除事例を見つけられなかった。そこで、実際の配送記録を根拠に、Microsoftには制限の緩和・解除を、AWSには配送経路の調査を依頼した。その結果、対象の送信元からOutlook・Hotmailの個人アドレス宛てにかかっていた配送制限が解除された。">
             <span class="feature-icon"><img src="icons/amazonses.svg" alt="" /></span>
             <span class="feature-card-body"><span class="feature-index">01</span><h3>メール配送障害の解決</h3><p class="feature-stack">AWS SES / CloudWatch / Lambda / DNS</p><p class="feature-summary">独力で原因を受信側のIP評価に特定。Microsoft・AWSと連携し、Outlook / Hotmail宛ての制限解除を実現。</p></span>
             <span class="feature-arrow">→</span>
